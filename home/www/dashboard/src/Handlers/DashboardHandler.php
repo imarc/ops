@@ -11,7 +11,7 @@ class DashboardHandler extends Handler
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
         $data = [
-            'containers' => Helpers\getDockerContainers(),
+            'containers' => Helpers\getDockerContainers($_ENV['OPS_DOMAIN']),
             'domain' => $_ENV['OPS_DOMAIN'],
             'sitesDir' => $_ENV['OPS_SITES_DIR'],
             'version' => $_ENV['OPS_VERSION'],
@@ -24,6 +24,7 @@ class DashboardHandler extends Handler
             'errors' => [],
             'sites' => [],
             'backends' => [
+                'apache-php85' => 'PHP 8.5',
                 'apache-php84' => 'PHP 8.4',
                 'apache-php83' => 'PHP 8.3',
                 'apache-php82' => 'PHP 8.2',

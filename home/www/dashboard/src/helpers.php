@@ -4,7 +4,7 @@ use GuzzleHttp\Client;
 use Symfony\Component\Dotenv\Dotenv;
 use GuzzleHttp\Exception\ConnectException;
 
-function getDockerContainers()
+function getDockerContainers($domain = 'imarc.io')
 {
     $json = [
         'success' => false,
@@ -34,8 +34,8 @@ function getDockerContainers()
             $container['service'] = $service;
             $container['state'] = $rawContainer['State'];
             $container['status'] = $rawContainer['Status'];
-            $container['logs_link'] = sprintf('https://portainer.ops.imarc.io/#/containers/%s/logs', $id);
-            $container['console_link'] = sprintf('https://portainer.ops.imarc.io/#/containers/%s/console', $id);
+            $container['logs_link'] = sprintf('https://portainer.ops.%s/#/containers/%s/logs', $domain, $id);
+            $container['console_link'] = sprintf('https://portainer.ops.%s/#/containers/%s/console', $domain, $id);
 
             $containers[$project][$service] = $container;
 
